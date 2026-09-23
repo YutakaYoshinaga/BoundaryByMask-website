@@ -16,10 +16,58 @@
       content="An IROS 2026 paper on boundary-aware, mask-conditioned few-shot instance segmentation."
     >
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/qualitative-results.jpg">
+    <meta property="og:image" content="https://yutakayoshinaga.github.io/BoundaryByMask-website/assets/qualitative-results.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="assets/qualitative-results.jpg">
-    <title>Boundary-by-Mask</title>
+    <meta name="twitter:image" content="https://yutakayoshinaga.github.io/BoundaryByMask-website/assets/qualitative-results.jpg">
+    <title>Boundary-by-Mask | Few-Shot Instance Segmentation | IROS 2026</title>
+    <link rel="canonical" href="https://yutakayoshinaga.github.io/BoundaryByMask-website/">
+    <link rel="sitemap" type="application/xml" href="sitemap.xml">
+    <meta property="og:url" content="https://yutakayoshinaga.github.io/BoundaryByMask-website/">
+    <meta name="citation_title" content="Boundary-by-Mask: Few-Shot Instance Segmentation with Mask-Conditioned Boundary Learning for Texture-Poor Industrial Parts">
+    <meta name="citation_author" content="Yoshinaga, Yutaka">
+    <meta name="citation_author" content="Chiba, Naoya">
+    <meta name="citation_author" content="Hashimoto, Koichi">
+    <meta name="citation_publication_date" content="2026/06/19">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.21594">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Boundary-by-Mask: Few-Shot Instance Segmentation with Mask-Conditioned Boundary Learning for Texture-Poor Industrial Parts",
+  "url": "https://yutakayoshinaga.github.io/BoundaryByMask-website/",
+  "sameAs": "https://arxiv.org/abs/2606.21594",
+  "identifier": "arXiv:2606.21594",
+  "datePublished": "2026-06-19",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Yutaka Yoshinaga",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Tohoku University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Naoya Chiba",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Osaka University"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Koichi Hashimoto",
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "Tohoku University"
+      }
+    }
+  ],
+  "image": "https://yutakayoshinaga.github.io/BoundaryByMask-website/assets/qualitative-results.jpg",
+  "description": "Few-shot instance segmentation with mask-conditioned boundary learning for texture-poor industrial parts. Accepted to IROS 2026."
+}
+    </script>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
   </head>
@@ -50,8 +98,8 @@
               <span class="button-icon" aria-hidden="true">A</span>
               <span>arXiv</span>
             </a>
-            <span class="button disabled" aria-label="paper coming soon">
-              <span>Paper · Coming soon</span>
+            <span class="button disabled" aria-label="IEEE paper link coming soon">
+              <span>IEEE Paper · Coming soon</span>
             </span>
             <a class="button" href="https://github.com/YutakaYoshinaga/BoundaryByMask" target="_blank" rel="noreferrer">
               <span class="button-icon code" aria-hidden="true">&lt;/&gt;</span>
@@ -106,9 +154,8 @@
             loading="lazy"
           >
           <p class="caption">
-            <strong>Mask-conditioned flexibility.</strong> Changing only the
-            reference masks switches the output from object-level to part-level
-            instances.
+            <strong>Mask-conditioned flexibility.</strong> Changing the reference masks and retraining the SDF head
+            switches the output from object-level to part-level instances.
           </p>
         </div>
       </section>
@@ -144,7 +191,8 @@
           <p class="section-intro">
             Boundary-by-Mask achieves strong few-shot segmentation across
             screws, tubes, bottles, nuts, and food items with ambiguous
-            boundaries. At <em>K</em> = 10 references, BbM (MLP7) reaches
+            boundaries. In the paper evaluation (Table II), at <em>K</em> = 10
+            references, BbM (MLP7) reaches
             <strong>0.53 COCO AP<sub>50:95</sub></strong>,
             <strong>0.80 AP<sub>50</sub></strong>,
             <strong>0.66 AP<sub>75</sub></strong>, and
@@ -173,8 +221,8 @@
               loading="lazy"
             >
             <p class="caption">
-              <strong>Rapid task redefinition.</strong> A small set of new
-              masks redefines what the system should treat as an instance.
+              <strong>Rapid task redefinition.</strong> Retraining the SDF head with a small set of new masks
+              redefines what the system should treat as an instance.
             </p>
           </div>
         </div>
@@ -203,6 +251,8 @@
     <footer>
       <div class="container">
         <p>
+          Website source: <a href="https://github.com/YutakaYoshinaga/BoundaryByMask-website/blob/main/LICENSE">MIT License</a>.
+          Paper figures retain their original rights.
           Page structure inspired by the
           <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noreferrer">Academic Project Page Template</a>.
         </p>
