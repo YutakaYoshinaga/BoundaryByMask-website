@@ -28,7 +28,7 @@
     <meta name="citation_author" content="Yoshinaga, Yutaka">
     <meta name="citation_author" content="Chiba, Naoya">
     <meta name="citation_author" content="Hashimoto, Koichi">
-    <meta name="citation_publication_date" content="2026/06/19">
+    <meta name="citation_publication_date" content="2026/09">
     <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.21594">
     <script type="application/ld+json">
 {
@@ -36,9 +36,9 @@
   "@type": "ScholarlyArticle",
   "name": "Boundary-by-Mask: Few-Shot Instance Segmentation with Mask-Conditioned Boundary Learning for Texture-Poor Industrial Parts",
   "url": "https://yutakayoshinaga.github.io/BoundaryByMask-website/",
-  "sameAs": "https://arxiv.org/abs/2606.21594",
-  "identifier": "arXiv:2606.21594",
-  "datePublished": "2026-06-19",
+  "sameAs": ["https://ieeexplore.ieee.org/abstract/document/11776242", "https://arxiv.org/abs/2606.21594"],
+  "identifier": "10.1109/IROS61738.2026.11776242",
+  "datePublished": "2026-09",
   "author": [
     {
       "@type": "Person",
@@ -66,109 +66,38 @@
     }
   ],
   "image": "https://yutakayoshinaga.github.io/BoundaryByMask-website/assets/qualitative-results.jpg",
-  "description": "Boundary-by-Mask (BbM), by Yutaka Yoshinaga, Naoya Chiba, and Koichi Hashimoto, learns mask-conditioned boundaries for few-shot instance segmentation of texture-poor industrial parts. Accepted to IROS 2026.",
+  "description": "Boundary-by-Mask (BbM), by Yutaka Yoshinaga, Naoya Chiba, and Koichi Hashimoto, learns mask-conditioned boundaries for few-shot instance segmentation of texture-poor industrial parts. Published at IROS 2026.",
   "alternateName": "BbM"
 }
     </script>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+  <meta name="citation_doi" content="10.1109/IROS61738.2026.11776242">
+    <script defer src="site.js"></script>
   </head>
 
-  <body>
-    <main>
-      <section class="hero">
-        <div class="container hero-content">
-          <h1>
-            Boundary-by-Mask: Few-Shot Instance Segmentation with
-            Mask-Conditioned Boundary Learning for Texture-Poor Industrial Parts
-          </h1>
-
-          <div class="authors" aria-label="Authors">
-            <span>Yutaka Yoshinaga<sup>1</sup></span>
-            <span>Naoya Chiba<sup>2</sup></span>
-            <span>Koichi Hashimoto<sup>1</sup></span>
-          </div>
-
-          <p class="affiliations">
-            <sup>1</sup>Tohoku University,
-            <sup>2</sup>Osaka University
-          </p>
-          <p class="venue"><strong>IROS 2026</strong></p>
-
-          <div class="publication-links">
-            <a class="button" href="https://arxiv.org/abs/2606.21594" target="_blank" rel="noreferrer">
-              <span class="button-icon" aria-hidden="true">A</span>
-              <span>arXiv</span>
-            </a>
-            <span class="button disabled" aria-label="IEEE paper link coming soon">
-              <span>IEEE Paper · Coming soon</span>
-            </span>
-            <a class="button" href="https://github.com/YutakaYoshinaga/BoundaryByMask" target="_blank" rel="noreferrer">
-              <span class="button-icon code" aria-hidden="true">&lt;/&gt;</span>
-              <span>Code</span>
-            </a>
-            <a class="button" href="https://doi.org/10.5281/zenodo.22920723" target="_blank" rel="noreferrer">
-              <span>Dataset</span>
-            </a>
-            <a class="button" href="#bibtex">
-              <span class="button-icon quote" aria-hidden="true">”</span>
-              <span>BibTeX</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="teaser">
-        <div class="container">
-          <img
-            src="assets/qualitative-results.jpg"
-            alt="Query images, predicted signed distance fields, and Boundary-by-Mask instance segmentation outputs."
-            width="1580"
-            height="540"
-          >
-          <p class="caption">
-            <strong>Boundary-by-Mask (BbM)</strong> learns signed distance fields from
-            a few RGB–mask references and reconstructs clean instances even on
-            texture-poor, color-uniform surfaces.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container narrow">
-          <img
-            src="assets/method-overview.jpg"
-            alt="Overview of the Boundary-by-Mask offline and online processing pipeline."
-            width="1740"
-            height="970"
-            loading="lazy"
-          >
-          <p class="caption">
-            <strong>Method overview.</strong> DINOv3 localizes the object, while
-            a lightweight SDF head learns mask-conditioned boundaries on frozen
-            SAM2 features and guides instance reconstruction.
-          </p>
-        </div>
-
-        <div class="container flexibility">
-          <img
-            src="assets/granularity-results.jpg"
-            alt="Object-level and part-level Boundary-by-Mask results selected through different reference masks."
-            width="600"
-            height="700"
-            loading="lazy"
-          >
-          <p class="caption">
-            <strong>Mask-conditioned flexibility.</strong> Changing the reference masks and retraining the SDF head
-            switches the output from object-level to part-level instances.
-          </p>
-        </div>
-      </section>
-
-      <section class="section light">
-        <div class="container text-column">
-          <h2>Abstract</h2>
-          <p class="abstract">
+  <body id="top">
+<header><nav><a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="32" alt="">BbM</a>
+<a href="#method">Method</a><a href="#results">Results</a><a href="#bibtex">Cite</a><a class="git" href="https://github.com/YutakaYoshinaga/BoundaryByMask">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<div><strong class="tag">IEEE/RSJ &nbsp; · &nbsp; IROS 2026</strong>
+<h1>Boundary<span>-by-</span>Mask</h1>
+<p class="subtitle">Few-Shot Instance Segmentation with Mask-Conditioned Boundary Learning for Texture-Poor Industrial Parts</p>
+<p class="authors">Yutaka&nbsp;Yoshinaga<sup>1</sup> &nbsp; Naoya&nbsp;Chiba<sup>2</sup> &nbsp; Koichi&nbsp;Hashimoto<sup>1</sup></p>
+<p class="aff"><sup>1</sup> Tohoku University &nbsp; <sup>2</sup> Osaka University</p>
+<div class="actions"><a class="primary" href="https://ieeexplore.ieee.org/abstract/document/11776242">IEEE Paper ↗</a><a href="https://github.com/YutakaYoshinaga/BoundaryByMask">Code ↗</a><a href="https://arxiv.org/abs/2606.21594">arXiv ↗</a><a href="#bibtex">BibTeX</a></div>
+</div>
+<div>
+<div class="compare"><img src="assets/screws2.webp" alt="Color-coded screw instances"><img class="raw" src="assets/screws0.webp" alt="Original screw pile">
+<b>Input</b><b>Prediction</b><i aria-hidden="true"></i><input type="range" value="43" aria-label="Compare input and instance masks"></div>
+<div class="choices" aria-label="Select example"><button data-scene="screws" aria-pressed="true">Screws</button><button data-scene="nuts" aria-pressed="false">Nuts</button><button data-scene="tubes" aria-pressed="false">Tubes</button><button data-scene="bottles" aria-pressed="false">Bottles</button><button data-scene="chicken" aria-pressed="false">Chicken</button></div></div>
+</section>
+<section id="method"><div class="intro"><div><strong class="tag">01 / Method</strong><h2>What counts as an instance?</h2></div>
+<p>A screw can be one object, or its head and shaft can be separate parts. A few reference masks define the target. BbM learns a signed distance field on frozen SAM2 features, then uses it to separate touching instances.</p></div>
+<video controls muted playsinline preload="none" poster="assets/poster.jpg" src="assets/method.mp4" aria-label="Boundary-by-Mask method walkthrough"></video>
+<div class="links"><a href="assets/method.mp4">Open video · 51 s ↗</a><a href="assets/method-overview.jpg">Pipeline figure ↗</a><a href="assets/granularity-results.jpg">Object vs. part masks ↗</a></div>
+<details><summary>Paper abstract</summary><p class="abstract">
             Recent advances in large pre-trained models have led to remarkable
             progress in instance segmentation on general images. However,
             industrial scenarios remain challenging. Instance definitions are
@@ -186,82 +115,19 @@
             low-texture and color-uniform surfaces. Replacing the reference
             mask specifies the segmentation target, such as a whole object or
             a sub-part, while a pixel-wise shallow MLP enables rapid training.
-          </p>
-        </div>
-      </section>
-
-      <section class="section results">
-        <div class="container">
-          <h2>Results</h2>
-          <p class="section-intro">
-            Boundary-by-Mask achieves strong few-shot segmentation across
-            screws, tubes, bottles, nuts, and food items with ambiguous
-            boundaries. In the paper evaluation (Table II), at <em>K</em> = 10
-            references, BbM (MLP7) reaches
-            <strong>0.53 COCO AP<sub>50:95</sub></strong>,
-            <strong>0.80 AP<sub>50</sub></strong>,
-            <strong>0.66 AP<sub>75</sub></strong>, and
-            <strong>0.92 mIoU</strong>.
-          </p>
-
-          <img
-            src="assets/baseline-comparison.jpg"
-            alt="Qualitative comparison of Boundary-by-Mask and baseline methods."
-            width="1510"
-            height="720"
-            loading="lazy"
-          >
-          <p class="caption">
-            <strong>Qualitative comparison.</strong> Left to right: input,
-            ground truth, BbM, SAM2, YOLOv11 variants, PerSAM variants, and No
-            time to train! Numbers are per-image COCO AP.
-          </p>
-
-          <div class="visual-summary">
-            <img
-              src="assets/mask-conditioned-flexibility.jpg"
-              alt="Rapid task redefinition with object-level and part-level reference masks."
-              width="850"
-              height="920"
-              loading="lazy"
-            >
-            <p class="caption">
-              <strong>Rapid task redefinition.</strong> Retraining the SDF head with a small set of new masks
-              redefines what the system should treat as an instance.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="bibtex">
-        <div class="container text-column bibtex">
-          <h2>BibTeX</h2>
-          <pre><code>@misc{yoshinaga2026boundary,
-  title         = {Boundary-by-Mask: Few-Shot Instance Segmentation with
-                   Mask-Conditioned Boundary Learning for Texture-Poor
-                   Industrial Parts},
-  author        = {Yoshinaga, Yutaka and Chiba, Naoya and Hashimoto, Koichi},
-  year          = {2026},
-  eprint        = {2606.21594},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV},
-  doi           = {10.48550/arXiv.2606.21594},
-  url           = {https://arxiv.org/abs/2606.21594},
-  note          = {Accepted to IROS 2026}
+          </p></details></section>
+<section id="results"><strong class="tag">02 / Results</strong><h2>Segmentation with 10 references</h2>
+<p>Table II · BbM (MLP7) · 10-shot evaluation</p>
+<div class="stats"><div>0.53<small>COCO AP 50–95</small></div><div>0.80<small>AP 50</small></div><div>0.66<small>AP 75</small></div><div>0.92<small>mIoU</small></div></div>
+<a href="assets/qualitative-results.jpg"><img src="assets/qualitative-results.jpg" alt="RGB inputs, signed distance fields and predicted masks across five categories" loading="lazy"></a>
+<div class="links"><a href="assets/baseline-comparison.jpg">Compare methods ↗</a><a href="https://github.com/YutakaYoshinaga/BoundaryByMask/tree/main/data">Sample data ↗</a></div></section>
+<section id="bibtex"><strong class="tag">03 / Citation</strong><button id="copy" hidden>Copy BibTeX</button><h2>Cite this work</h2><pre><code>@inproceedings{yoshinaga2026boundary,
+  author = {Yoshinaga, Yutaka and Chiba, Naoya and Hashimoto, Koichi},
+  title = {Boundary-by-Mask: Few-Shot Instance Segmentation with Mask-Conditioned Boundary Learning for Texture-Poor Industrial Parts},
+  booktitle = {2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year = {2026},
+  pages = {10304--10311},
+  doi = {10.1109/IROS61738.2026.11776242}
 }</code></pre>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">
-        <p>
-          Website source: <a href="https://github.com/YutakaYoshinaga/BoundaryByMask-website/blob/main/LICENSE">MIT License</a>.
-          Paper figures retain their original rights.
-          Page structure inspired by the
-          <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noreferrer">Academic Project Page Template</a>.
-        </p>
-      </div>
-    </footer>
-  </body>
-</html>
+<a href="https://ieeexplore.ieee.org/abstract/document/11776242">10.1109/IROS61738.2026.11776242 ↗</a></section></main>
+<footer><a href="#top">BbM ↑</a><a href="https://github.com/YutakaYoshinaga/BoundaryByMask-website/blob/main/LICENSE">Website source · MIT</a></footer></body></html>

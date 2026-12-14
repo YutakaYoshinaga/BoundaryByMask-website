@@ -5,17 +5,14 @@ Project page for:
 **Boundary-by-Mask: Few-Shot Instance Segmentation with Mask-Conditioned
 Boundary Learning for Texture-Poor Industrial Parts**
 
-Accepted to the 2026 IEEE/RSJ International Conference on Intelligent Robots
+Published in the 2026 IEEE/RSJ International Conference on Intelligent Robots
 and Systems (IROS 2026).
 
 Website: <https://yutakayoshinaga.github.io/BoundaryByMask-website/>
 
 ## Publication links and consistency
 
-The disabled **IEEE Paper · Coming soon** button is reserved for the IEEE Xplore
-publication link. Replace it with a link when that version is available, and
-update the matching label in the code repository README and `docs/index.html`.
-Keep the arXiv and Code links available separately.
+[IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/11776242) · [Code](https://github.com/YutakaYoshinaga/BoundaryByMask) · [Method video](assets/method.mp4)
 
 The author affiliations are Yutaka Yoshinaga and Koichi Hashimoto at Tohoku
 University, and Naoya Chiba at Osaka University. Reported scores refer to
