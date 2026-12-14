@@ -8,7 +8,7 @@ const caption = document.querySelector('.caption')
 const scenes = document.querySelectorAll('[data-scene]')
 const captions = {
   screw: {object: 'One mask per screw', part: 'Separate masks for heads and shafts'},
-  pet: {object: 'One mask per bottle', part: 'The left cap separates from the bottle body'},
+  pet: {object: 'One mask per bottle', part: 'Separate masks for caps and bottle bodies'},
   tube: {object: 'One mask for the bundle', part: 'One mask per tube'}
 }
 let scene = 'screw'
@@ -18,9 +18,10 @@ let rgb = false
 function render() {
   const path = 'assets/' + scene + '-'
   caption.textContent = captions[scene][level]
-  mask.src = path + level + '-mask.webp'
+  mask.src = path + level + '-mask.webp?v=fig4'
   mask.alt = caption.textContent
-  field.src = path + (rgb ? 'input.webp' : level + '-sdf.webp')
+  const input = level === 'part' && scene !== 'tube' ? 'part-input' : 'input'
+  field.src = path + (rgb ? input : level + '-sdf') + '.webp?v=fig4'
   field.alt = (rgb ? 'Original image' : level + '-level signed distance field') + ' — ' + caption.textContent
   scenes.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.scene === scene)))
   viewer.querySelector('b').textContent = rgb ? 'RGB' : 'SDF'
