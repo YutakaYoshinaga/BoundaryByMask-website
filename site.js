@@ -5,17 +5,24 @@ const choices = document.querySelectorAll('[data-level]')
 const mode = viewer.querySelector('.mode')
 const [mask, field] = viewer.querySelectorAll('img')
 const caption = document.querySelector('.caption')
+const scenes = document.querySelectorAll('[data-scene]')
+const captions = {
+  screw: {object: 'One mask per screw', part: 'Separate masks for heads and shafts'},
+  pet: {object: 'One mask per bottle', part: 'The left cap separates from the bottle body'},
+  tube: {object: 'One mask for the bundle', part: 'One mask per tube'}
+}
+let scene = 'screw'
 let level = 'object'
 let rgb = false
 
 function render() {
-  caption.textContent = level === 'object'
-    ? 'One mask per screw'
-    : 'Separate masks for each head and shaft'
-  mask.src = 'assets/' + level + '-mask.webp'
+  const path = 'assets/' + scene + '-'
+  caption.textContent = captions[scene][level]
+  mask.src = path + level + '-mask.webp'
   mask.alt = caption.textContent
-  field.src = rgb ? 'assets/input.webp' : 'assets/' + level + '-sdf.webp'
-  field.alt = rgb ? 'Original screw image' : level + '-level signed distance field'
+  field.src = path + (rgb ? 'input.webp' : level + '-sdf.webp')
+  field.alt = (rgb ? 'Original image' : level + '-level signed distance field') + ' — ' + caption.textContent
+  scenes.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.scene === scene)))
   viewer.querySelector('b').textContent = rgb ? 'RGB' : 'SDF'
   slider.setAttribute('aria-label', rgb ? 'Compare RGB and mask' : 'Compare SDF and mask')
   mode.textContent = rgb ? 'Show SDF' : 'Show RGB'
@@ -23,6 +30,10 @@ function render() {
   choices.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.level === level)))
 }
 
+scenes.forEach(button => button.onclick = () => {
+  scene = button.dataset.scene
+  render()
+})
 choices.forEach(button => button.onclick = () => {
   level = button.dataset.level
   render()
