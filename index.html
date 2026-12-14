@@ -71,9 +71,9 @@
 }
     </script>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=1d729bb">
+    <link rel="stylesheet" href="styles.css?v=levels1">
   <meta name="citation_doi" content="10.1109/IROS61738.2026.11776242">
-    <script defer src="site.js?v=1d729bb"></script>
+    <script defer src="site.js?v=levels1"></script>
   </head>
 
   <body id="top">
@@ -89,9 +89,19 @@
 <div class="actions"><a class="primary" href="https://ieeexplore.ieee.org/abstract/document/11776242">IEEE Paper ↗</a><a href="https://github.com/YutakaYoshinaga/BoundaryByMask">Code ↗</a><a href="https://arxiv.org/abs/2606.21594">arXiv ↗</a><a href="#bibtex">BibTeX</a></div>
 </div>
 <div>
-<div class="compare"><img src="assets/screws2.webp" alt="Color-coded screw instances"><img class="raw" src="assets/screws0.webp" alt="Original screw pile">
-<b>Input</b><b>Prediction</b><i aria-hidden="true"></i><input type="range" value="43" aria-label="Compare input and instance masks"></div>
-<div class="choices" aria-label="Select example"><button data-scene="screws" aria-pressed="true">Screws</button><button data-scene="nuts" aria-pressed="false">Nuts</button><button data-scene="tubes" aria-pressed="false">Tubes</button><button data-scene="bottles" aria-pressed="false">Bottles</button><button data-scene="chicken" aria-pressed="false">Chicken</button></div></div>
+<div class="compare">
+  <img src="assets/object-mask.webp" alt="One mask per screw">
+  <img class="raw" src="assets/object-sdf.webp" alt="Object-level signed distance field">
+  <b>SDF</b><b>Mask</b><i aria-hidden="true"></i>
+  <input type="range" value="50" aria-label="Compare SDF and mask">
+  <button class="mode" aria-pressed="false">Show RGB</button>
+</div>
+<div class="choices" role="group" aria-label="Segmentation level">
+  <button data-level="object" aria-pressed="true">Object-level</button>
+  <button data-level="part" aria-pressed="false">Part-level</button>
+</div>
+<p class="caption" aria-live="polite">One mask per screw</p>
+</div>
 </section>
 <section id="method"><div class="intro"><div><strong class="tag">01 / Method</strong><h2>What counts as an instance?</h2></div>
 <p>A screw can be one object, or its head and shaft can be separate parts. A few reference masks define the target. BbM learns a signed distance field on frozen SAM2 features, then uses it to separate touching instances.</p></div>
